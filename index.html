@@ -41,9 +41,10 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .parts{display:flex;gap:6px}
 .part{height:44px;padding:0 14px;border-radius:12px;background:var(--night);color:var(--ink-soft);font-size:15px;white-space:nowrap}
 .part[aria-pressed="true"]{background:var(--glow);color:var(--night)}
-.score{display:flex;gap:14px;align-items:center;font-variant-numeric:tabular-nums}
+.score{display:flex;gap:14px;align-items:center;font-variant-numeric:tabular-nums;flex:0 0 auto}
 .score div{text-align:center;min-width:54px}
-.score b{display:block;font-family:var(--display);font-weight:400;font-size:26px;line-height:1}
+#streak{min-width:3.2ch}
+.score b{display:block;white-space:nowrap;font-family:var(--display);font-weight:400;font-size:26px;line-height:1}
 .score span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
 #streakBox.hot b{color:var(--gold)}
 .prog{flex:0 0 auto;height:6px;background:var(--deck-hi)}
@@ -512,6 +513,7 @@ function reset(){
   mineNow=SONG.mine.filter(function(n){return n[0]>=p.from&&n[0]<p.to});
   status=mineNow.map(function(){return 0});guided=mineNow.map(function(){return 0});
   pos=p.from-LEAD;playing=false;finished=false;streak=0;hitCount=0;sparks=[];pops=[];
+  $('hits').style.minWidth=(String(mineNow.length).length*2+1.4)+'ch';
   setTarget(-1);labelKeys();renderHud();showCta(false);
 }
 function renderHud(){
